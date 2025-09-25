@@ -1,0 +1,1527 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tabigi Ball - Improved Gallery</title>
+    <link rel="icon" href="images/Tabigi Bal Logo.jpg">
+    <style>
+        * {
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #f8f7f4;
+            overflow-x: hidden;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: white;
+            height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 5%;
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .icons {
+            display: flex;
+            flex-direction: row;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .icons img {
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .icons img:hover {
+            transform: scale(1.1);
+        }
+
+        header ul {
+            display: flex;
+            flex-direction: row;
+            gap: 25px;
+            font-size: 18px;
+        }
+
+        header li {
+            list-style: none;
+        }
+
+        header a {
+            text-decoration: none;
+            color: #5D6863;
+            font-weight: 500;
+            position: relative;
+            padding: 5px 0;
+        }
+
+        header a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: #B8AE9D;
+            transition: width 0.3s ease;
+        }
+
+        header a:hover::after {
+            width: 100%;
+        }
+
+        .logo {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            color: #5D6863;
+            gap: 15px;
+        }
+
+        .logo img {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            border: 2px solid #D8B26E;
+            object-fit: cover;
+        }
+
+        .logo h2 {
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .welcome {
+            width: 100%;
+            padding-top: 100px;
+            position: relative;
+        }
+
+        #main-img {
+            width: 100%;
+            height: 100vh;
+            object-fit: cover;
+            display: block;
+        }
+
+        .me {
+            position: absolute;
+            top: 50%;
+            left: 10%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: row;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .me img {
+            width: 350px;
+            height: 500px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            object-fit: cover;
+        }
+
+        .text {
+            width: 400px;
+            padding: 30px;
+            color: white;
+            background-color: rgba(93, 104, 99, 0.85);
+            border-radius: 15px;
+            backdrop-filter: blur(5px);
+        }
+
+        .text h1 {
+            font-size: 32px;
+            margin-bottom: 20px;
+            color: #F8D568;
+        }
+
+        .text p {
+            font-size: 17px;
+            line-height: 1.6;
+        }
+
+        .text p span {
+            font-weight: 800;
+        }
+
+        /* Products Section - UPDATED TO GRID LAYOUT */
+        #products {
+            padding: 100px 5%;
+            background: linear-gradient(to bottom, #f8f4eb, #fff);
+        }
+
+        .section-title {
+            font-size: 36px;
+            color: #5D6863;
+            margin-bottom: 60px;
+            position: relative;
+            display: inline-block;
+            text-align: center;
+            width: 100%;
+            font-weight: 700;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: #D8B26E;
+            border-radius: 2px;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .product-card {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            position: relative;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .product-card h4 {
+            color: #5D6863;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-title {
+            font-size: 18px;
+            margin-bottom: 10px;
+            font-weight: bold;
+            color: #5D6863;
+        }
+
+        .product-description {
+            font-size: 14px;
+            line-height: 1.5;
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .product-price {
+            font-size: 18px;
+            font-weight: bold;
+            color: #5D6863;
+            margin-bottom: 15px;
+        }
+
+        .add-to-cart-btn {
+            background-color: #D8B26E;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+            width: 100%;
+        }
+
+        .add-to-cart-btn:hover {
+            background-color: #c49d5c;
+        }
+
+        /* Why Us Section */
+        #why-us {
+            padding: 100px 5%;
+            background-color: #fff;
+        }
+
+        .features-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            background: white;
+            border-radius: 15px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+        }
+
+        .feature-icon {
+            font-size: 60px;
+            margin-bottom: 25px;
+            display: block;
+        }
+
+        .feature-title {
+            color: #5D6863;
+            margin-bottom: 20px;
+            font-size: 22px;
+            font-weight: 600;
+        }
+
+        .feature-description {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Gallery Section - IMPROVED FOR TALL IMAGES */
+        #gallery {
+            padding: 100px 5%;
+            background: linear-gradient(to bottom, #fff, #f8f7f4);
+        }
+
+        .gallery-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            height: 500px;
+            /* Increased height for tall images */
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.03);
+        }
+
+        .gallery-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover .gallery-img {
+            transform: scale(1.1);
+        }
+
+        /* Shopping Cart Styles */
+        .cart-icon-container {
+            position: relative;
+            display: inline-block;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background-color: #D8B26E;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .cart-panel {
+            position: fixed;
+            top: 100px;
+            right: -400px;
+            width: 350px;
+            height: calc(100vh - 100px);
+            background-color: white;
+            box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+            transition: right 0.3s ease;
+            z-index: 999;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cart-panel.open {
+            right: 0;
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .cart-title {
+            font-size: 24px;
+            color: #5D6863;
+        }
+
+        .close-cart {
+            background: none;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            color: #5D6863;
+        }
+
+        .cart-items {
+            flex: 1;
+            overflow-y: auto;
+            margin-bottom: 20px;
+        }
+
+        .cart-item {
+            display: flex;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .cart-item-image {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 5px;
+            margin-right: 15px;
+        }
+
+        .cart-item-details {
+            flex: 1;
+        }
+
+        .cart-item-name {
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #5D6863;
+        }
+
+        .cart-item-price {
+            color: #D8B26E;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .cart-item-quantity {
+            display: flex;
+            align-items: center;
+        }
+
+        .quantity-btn {
+            background-color: #f0f0f0;
+            border: none;
+            width: 25px;
+            height: 25px;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+
+        .quantity-input {
+            width: 30px;
+            text-align: center;
+            margin: 0 5px;
+            border: 1px solid #ddd;
+            border-radius: 3px;
+        }
+
+        .remove-item {
+            color: #ff6b6b;
+            background: none;
+            border: none;
+            cursor: pointer;
+            margin-left: 10px;
+        }
+
+        .cart-summary {
+            margin-top: auto;
+            padding-top: 20px;
+            border-top: 2px solid #eee;
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .checkout-btn {
+            background-color: #D8B26E;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            width: 100%;
+            transition: background-color 0.3s ease;
+        }
+
+        .checkout-btn:hover {
+            background-color: #c49d5c;
+        }
+
+        .empty-cart-message {
+            text-align: center;
+            color: #999;
+            margin-top: 40px;
+        }
+
+        /* Footer - UPDATED WITH PROPER ICONS */
+        footer {
+            background: linear-gradient(to bottom, #5D6863, #4a534e);
+            color: white;
+            padding: 80px 5% 40px;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 50px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-info {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .footer-logo img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: 2px solid #B8AE9D;
+        }
+
+        .footer-logo h3 {
+            font-size: 22px;
+        }
+
+        .footer-description {
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 15px;
+        }
+
+        .footer-social img {
+            width: 40px;
+            height: 40px;
+            transition: transform 0.3s ease;
+        }
+
+        .footer-social img:hover {
+            transform: scale(1.1);
+        }
+
+        .footer-contact h3,
+        .footer-location h3 {
+            font-size: 20px;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-contact h3::after,
+        .footer-location h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background-color: #D8B26E;
+        }
+
+        .contact-item,
+        .location-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .contact-icon,
+        .location-icon {
+            font-size: 20px;
+            color: #D8B26E;
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 60px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        /* Mobile menu */
+        .mobile-menu-btn {
+            display: none;
+            flex-direction: column;
+            justify-content: space-around;
+            width: 30px;
+            height: 25px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+            z-index: 1001;
+        }
+
+        .mobile-menu-btn span {
+            width: 30px;
+            height: 3px;
+            background-color: #5D6863;
+            border-radius: 5px;
+            transition: all 0.3s linear;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate {
+            animation: fadeIn 1s ease-out forwards;
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 1200px) {
+            .me {
+                left: 5%;
+            }
+        }
+
+        @media (max-width: 992px) {
+            header {
+                padding: 0 20px;
+            }
+
+            .me {
+                flex-direction: column;
+                position: relative;
+                top: auto;
+                left: auto;
+                transform: none;
+                margin: 50px auto;
+                width: 90%;
+                text-align: center;
+            }
+
+            .text {
+                width: 100%;
+                max-width: 500px;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+
+            /* Adjust gallery for tablets */
+            .gallery-item {
+                height: 450px;
+            }
+
+            .cart-panel {
+                width: 300px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                height: 80px;
+                padding: 0 15px;
+            }
+
+            .logo img {
+                width: 50px;
+                height: 50px;
+            }
+
+            .logo h2 {
+                font-size: 20px;
+            }
+
+            .mobile-menu-btn {
+                display: flex;
+            }
+
+            header ul {
+                display: none;
+                flex-direction: column;
+                position: fixed;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background-color: white;
+                padding: 20px;
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+                z-index: 999;
+            }
+
+            header ul.active {
+                display: flex;
+            }
+
+            header li {
+                margin: 10px 0;
+            }
+
+            .icons {
+                display: none;
+            }
+
+            .welcome {
+                padding-top: 80px;
+            }
+
+            #main-img {
+                display: none;
+            }
+
+            .me {
+                margin: 30px auto;
+                gap: 30px;
+            }
+
+            .me img {
+                width: 100%;
+                max-width: 300px;
+                height: auto;
+            }
+
+            .text {
+                padding: 20px;
+            }
+
+            .text h1 {
+                font-size: 26px;
+            }
+
+            .section-title {
+                font-size: 28px;
+            }
+
+            .feature-card {
+                padding: 30px 20px;
+            }
+
+            /* Adjust gallery for mobile */
+            .gallery-container {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-item {
+                height: 500px;
+                /* Keep tall images on mobile */
+            }
+
+            .cart-panel {
+                width: 100%;
+                right: -100%;
+                top: 80px;
+                height: calc(100vh - 80px);
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .contact-item,
+            .location-item {
+                justify-content: center;
+            }
+
+            .footer-contact h3::after,
+            .footer-location h3::after {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo h2 {
+                font-size: 18px;
+            }
+
+            .text h1 {
+                font-size: 22px;
+            }
+
+            .text p {
+                font-size: 15px;
+            }
+
+            .section-title {
+                font-size: 24px;
+            }
+
+            .feature-icon {
+                font-size: 50px;
+            }
+
+            .feature-title {
+                font-size: 20px;
+            }
+
+            /* Slightly reduce gallery height on very small screens */
+            .gallery-item {
+                height: 450px;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        /* Mobile cart: show single cart icon on mobile while desktop .icons hidden */
+.mobile-cart-icon {
+    display: none;           /* shown only on small screens via media query */
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    position: relative;
+}
+
+.mobile-cart-icon img {
+    width: 36px;
+    height: 36px;
+    object-fit: contain;
+}
+
+/* Ensure cart-count looks good both for desktop and mobile */
+.cart-count {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    background-color: #D8B26E;
+    color: white;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: bold;
+    padding: 0;
+}
+
+/* On small screens show mobile cart and hide the full .icons block */
+@media (max-width: 768px) {
+    .icons { display: none; }          /* keep existing behavior */
+    .mobile-cart-icon { display: flex; }
+}
+
+.mobile-menu-btn { display: none !important; }
+
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="logo">
+            <img src="images/Tabigi Bal Logo.jpg" alt="Tabigi Ball Logo">
+            <h2>Tabigi Bal</h2>
+        </div>
+
+        <button class="mobile-menu-btn">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <ul>
+            <li><a href="#welcome">Біз Туралы</a></li>
+            <li><a href="#products">Біздің өнімдер</a></li>
+            <li><a href="#why-us">Не үшін біз?</a></li>
+            <li><a href="#contact">Хабарда болу үшін</a></li>
+        </ul>
+
+        <div class="icons">
+            <div class="cart-icon-container">
+                <img src="images/cart.png" alt="Shopping Cart" id="cart-icon">
+                <span class="cart-count">0</span>
+            </div>
+            <a href="https://www.instagram.com/tabigi_balkz?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==">
+                <img src="images/instagram.png" alt="Instagram">
+            </a>
+            <a href="https://t.me/+77007380979">
+                <img src="images/telegram.png" alt="Telegram">
+            </a>
+            <a href="https://wa.me/+7007380979">
+                <img src="images/apple.png" alt="WhatsApp">
+            </a>
+        </div>
+
+        <!-- mobile cart icon (visible only on small screens) -->
+        <div class="mobile-cart-icon" aria-hidden="false">
+            <img src="images/cart.png" alt="Mobile Cart" id="cart-icon-mobile">
+            <span class="cart-count">0</span>
+        </div>
+
+    </header>
+
+    <!-- Shopping Cart Panel -->
+    <div class="cart-panel">
+        <div class="cart-header">
+            <h3 class="cart-title">Менің себетім</h3>
+            <button class="close-cart">✕</button>
+        </div>
+        <div class="cart-items">
+            <!-- Cart items will be added here dynamically -->
+            <p class="empty-cart-message">Себетіңіз бос</p>
+        </div>
+        <div class="cart-summary">
+            <div class="cart-total">
+                <span>Барлығы:</span>
+                <span id="cart-total-price">0 ₸</span>
+            </div>
+            <button class="checkout-btn" id="checkout-btn">Тапсырыс беру</button>
+        </div>
+    </div>
+
+    <section id="welcome" class="welcome">
+        <img src="images/Honey-Nutrition.jpg" alt="Honey Nutrition" id="main-img">
+        <div class="me">
+            <img src="images/photo_2025-09-01_15-40-41.jpg" alt="About Me">
+            <div class="text">
+                <h1>Мен Туралы</h1>
+                <p><span>Сәлем!</span> Менің атым – Хамза. Бал саласындағы жолымды 2022 жылы, 12 жасымда бастадым. Осы
+                    уақыт ішінде Қазақстанның
+                    түкпір-түкпірінен түрлі бал жинап, оны тиімді бағада ұсынып келемін.
+                    Менің мақсатым – өз кәсібімді дамытып қана қoyмай, сіздерге зиянды қанттың орнын сапалы әрі табиғи
+                    балмен алмастыруға
+                    көмектесу.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="products">
+        <h2 class="section-title">Біздің өнімдер</h2>
+        <div class="products-grid">
+            <!-- Product 1 -->
+            <div class="product-card">
+                <img src="images/Aqqurai.jpg" alt="Flower Honey" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-title">Аққурай Балы</h3>
+                    <p class="product-description">Аққурай балы – ақшыл түсті, нәзік иісті бал. Асқазан-ішек жолдарын
+                        тыныштандырып, жүйке жүйесін қалыпқа келтіруге
+                        көмектеседі.</p>
+                    <div class="product-price">3300 ₸</div>
+                    <button class="add-to-cart-btn" data-id="1" data-name="Аққурай Балы" data-price="3300"
+                        data-image="images/Aqqurai.jpg">Себетке қосу</button>
+                </div>
+            </div>
+
+            <!-- Product 2 -->
+            <div class="product-card">
+                <img src="images/Exporset.jpg" alt="Forest Honey" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-title">Экспорцет Балы</h3>
+                    <p class="product-description">Экпортцет балы – сирек кездесетін дәрілік өсімдіктерден жиналады.
+                        Иммунитетті күшейтіп, қабынуға қарсы әсер береді.</p>
+                    <div class="product-price">3000 ₸</div>
+                    <button class="add-to-cart-btn" data-id="2" data-name="Экспорцет Балы" data-price="3000"
+                        data-image="images/Exporset.jpg">Себетке қосу</button>
+                </div>
+            </div>
+
+            <!-- Product 3 -->
+            <div class="product-card">
+                <img src="images/Grechiha.jpg" alt="Lavender Honey" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-title">Гречиха Балы</h3>
+                    <p class="product-description">Гречиха (қарақұмық) балы – қою түсті, дәмі қанық. Қан айналымын
+                        жақсартып, гемоглобинді көтеруге пайдалы.</p>
+                    <div class="product-price">2800 ₸</div>
+                    <button class="add-to-cart-btn" data-id="3" data-name="Гречиха Балы" data-price="2800"
+                        data-image="images/Grechiha.jpg">Себетке қосу</button>
+                </div>
+            </div>
+
+            <!-- Product 4 -->
+            <div class="product-card">
+                <img src="images/Kunbagys.jpg" alt="Acacia Honey" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-title">Күнбағыс Балы</h3>
+                    <p class="product-description">Күнбағыс балы – ашық сары түсті, тез қатаятын бал. Жүрек пен қан
+                        тамырларына жақсы әсер етеді, ағзаны қуаттандырады.</p>
+                    <div class="product-price">2600 ₸</div>
+                    <button class="add-to-cart-btn" data-id="4" data-name="Күнбағыс Балы" data-price="2600"
+                        data-image="images/Kunbagys.jpg">Себетке қосу</button>
+                </div>
+            </div>
+
+            <!-- Product 5 -->
+            <div class="product-card">
+                <img src="images/Kuskut.jpg" alt="Buckwheat Honey" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-title">Кускут Балы</h3>
+                    <p class="product-description">Кускут (паразит өсімдік) балы – емдік қасиеті жоғары, ерекше хош
+                        иісті. Бауыр мен ас қорыту жүйесіне пайдалы.</p>
+                    <div class="product-price">3600 ₸</div>
+                    <button class="add-to-cart-btn" data-id="5" data-name="Кускут Балы" data-price="3600"
+                        data-image="images/Kuskut.jpg">Себетке қосу</button>
+                </div>
+            </div>
+
+            <!-- Product 6 -->
+            <div class="product-card">
+                <img src="images/Raznotravie.jpg" alt="Manuka Honey" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-title">Разнотравие Балы</h3>
+                    <p class="product-description">Разнотравие (шөп балдары) – түрлі гүлдерден жиналған бал. Жалпы
+                        иммунитетті көтеріп, суық тиюден қорғайды.</p>
+                    <div class="product-price">2800 ₸</div>
+                    <button class="add-to-cart-btn" data-id="6" data-name="Разнотравие Балы" data-price="2800"
+                        data-image="images/Raznotravie.jpg">Себетке қосу</button>
+                </div>
+            </div>
+
+            <!-- Product 7 -->
+            <div class="product-card">
+                <img src="images/Zhantaq.jpg" alt="Wildflower Honey" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-title">Жантақ Балы</h3>
+                    <p class="product-description">Жантақ балы – түсі ашық, дәмі жұмсақ әрі тез кристалданбайды. Асқазан
+                        ауруларына пайдалы және қуат береді.</p>
+                    <div class="product-price">3000 ₸</div>
+                    <button class="add-to-cart-btn" data-id="7" data-name="Жантақ Балы" data-price="3000"
+                        data-image="images/Zhantaq.jpg">Себетке қосу</button>
+                </div>
+            </div>
+            <!-- Product 8 -->
+            <div class="product-card">
+                <img src="images/Diagil.jpg" alt="Wildflower Honey" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-title">Дягиль Балы</h3>
+                    <p class="product-description">Дягиль балы – қою қоңыр түсті, өзіндік хош иісі бар сирек бал. Қан
+                        қысымын реттеуге, жүйке жүйесін тыныштандыруға және
+                        күш-қуатты арттыруға пайдалы.</p>
+                    <div class="product-price">3800 ₸</div>
+                    <button class="add-to-cart-btn" data-id="8" data-name="Дягиль Балы" data-price="3800"
+                        data-image="images/Diagil.jpg">Себетке қосу</button>
+                </div>
+            </div>
+            <!-- Product 9 -->
+            <div class="product-card">
+                <img src="images/Peschannaia Akkasia.jpg" alt="Wildflower Honey" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-title">Песчанная Аккация</h3>
+                    <p class="product-description">Песчанная акация балы – ашық түсті, дәмі нәзік әрі хош иісті.
+                        Асқазанды тыныштандырады, ұйқыны жақсартады және
+                        иммунитетті көтереді.</p>
+                    <div class="product-price">3000 ₸</div>
+                    <button class="add-to-cart-btn" data-id="9" data-name="Песчанная Аккация" data-price="3000"
+                        data-image="images/Peschannaia Akkasia.jpg">Себетке қосу</button>
+                </div>
+            </div>
+            <!-- Product 10 -->
+            <div class="product-card">
+                <img src="images/Propolis.jpg" alt="Wildflower Honey" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-title">Прополис</h3>
+                    <p class="product-description">Прополис – араның табиғи антибиотигі. Микробтарға қарсы әсер етіп,
+                        жара жазуды тездетеді.</p>
+                    <div class="product-price">1000-1400 ₸</div>
+                    <button class="add-to-cart-btn" data-id="10" data-name="Прополис" data-price="1200"
+                        data-image="images/Propolis.jpg">Себетке қосу</button>
+                </div>
+            </div>
+            <!-- Product 11 -->
+            <div class="product-card">
+                <img src="images/Pchelinoe moloko.jpg" alt="Wildflower Honey" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-title">Ара сүті</h3>
+                    <p class="product-description">Ара сүті (патша сүті) – аралар тек патшайымды қоректендіретін құнды
+                        өнім. Жасартушы әсерге ие, иммунитетті көтереді.</p>
+                    <div class="product-price">12000 ₸</div>
+                    <button class="add-to-cart-btn" data-id="11" data-name="Ара сүті" data-price="12000"
+                        data-image="images/Pchelinoe moloko.jpg">Себетке қосу</button>
+                </div>
+            </div>
+            <!-- Product 12 -->
+            <div class="product-card">
+                <img src="images/Pchelinye Pylsa.jpg" alt="Wildflower Honey" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-title">Ара тозаңы</h3>
+                    <p class="product-description">Ара тозаңы – гүлдің тозаңынан жасалған өнім. Витаминдерге бай,
+                        шаршауды басып, ағзады күшейтеді.</p>
+                    <div class="product-price">6000 ₸</div>
+                    <button class="add-to-cart-btn" data-id="12" data-name="Ара тозаңы" data-price="6000"
+                        data-image="images/Pchelinye Pylsa.jpg">Себетке қосу</button>
+                </div>
+            </div>
+            <!-- Product 13 -->
+            <div class="product-card">
+                <img src="images/Perga.jpg" alt="Wildflower Honey" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-title">Перга</h3>
+                    <p class="product-description">Перга (ара наны) – аралар сақтап, ашыту арқылы жасаған тозаң. Қан
+                        құрамын жақсартып, ағзаны минералдармен толықтырады.</p>
+                    <div class="product-price">5000 ₸/200g</div>
+                    <button class="add-to-cart-btn" data-id="13" data-name="Перга" data-price="5000"
+                        data-image="images/Perga.jpg">Себетке қосу</button>
+                </div>
+            </div>
+            <!-- Product 14 -->
+            <div class="product-card">
+                <img src="images/Soty.jpg" alt="Wildflower Honey" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-title">Ара ұясы - Соты</h3>
+                    <p class="product-description">Кішкене ара ұяшықтары – аралар бал мен тозаңды сақтайтын ұсақ
+                        алтыбұрышты көзшелер. Олар балдың табиғи тазалығын сақтап,
+                        ұзақ уақыт бүлінбеуіне көмектеседі.</p>
+                    <div class="product-price">1000-1500 ₸</div>
+                    <button class="add-to-cart-btn" data-id="14" data-name="Ара ұясы - Соты" data-price="1250"
+                        data-image="images/Soty.jpg">Себетке қосу</button>
+                </div>
+            </div>
+            <!-- Product 15 -->
+            <div class="product-card">
+                <img src="images/Uiadagi bal 2.jpg" alt="Wildflower Honey" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-title">Араның ұясы - Соты</h3>
+                    <p class="product-description">Ара ұясы – балауыздан жасалған табиғи құрылым, онда аралар бал
+                        сақтайды және ұрпақ өсіреді. Ол адамға пайдалы балауыз,
+                        бал, прополис және перга секілді өнімдердің көзі болып табылады.</p>
+                    <div class="product-price">15000 ₸</div>
+                    <button class="add-to-cart-btn" data-id="15" data-name="Араның ұясы - Соты" data-price="15000"
+                        data-image="images/Uiadagi bal 2.jpg">Себетке қосу</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="why-us">
+        <h2 class="section-title">Не үшін біз?</h2>
+
+        <div class="features-container">
+            <div class="feature-card animate">
+                <span class="feature-icon">🏆</span>
+                <h3 class="feature-title">Табиғи Өндіріс пен Жоғары Сапа</h3>
+                <p class="feature-description">Біздің бал тек табиғи гүлдерден жиналады, құрамында химиялық қоспалар
+                    жоқ. Әрбір банка бал мұқият тексеріліп, жоғары
+                    сапа стандарттарына сай ұсынылады.
+                </p>
+            </div>
+
+            <div class="feature-card animate">
+                <span class="feature-icon">🚚</span>
+                <h3 class="feature-title">Жылдам жеткізу – Шамалған бойынша</h3>
+                <p class="feature-description">Уақытыңызды бағалаймыз, сондықтан балды үйіңіздің табалдырығына дейін тез
+                    әрі ыңғайлы жеткізіп береміз.</p>
+            </div>
+
+            <div class="feature-card animate">
+                <span class="feature-icon">🌱</span>
+                <h3 class="feature-title">Түрлі Түйіндер (Әр алуандылық)</h3>
+                <p class="feature-description">Клиенттерімізге әртүрлі бал түрлерін ұсынамыз. Әрқайсысы ерекше дәмімен
+                    және пайдалы қасиеттерімен ерекшеленеді.</p>
+            </div>
+        </div>
+    </section>
+    <footer id="contact">
+        <div class="footer-container">
+            <div class="footer-info">
+                <div class="footer-logo">
+                    <img src="images/Tabigi Bal Logo.jpg" alt="Tabigi Ball Logo">
+                    <h3>Tabigi Bal</h3>
+                </div>
+                <p class="footer-description">Табиғи бал өндірісі. Көпжылдық тәжірибе мен араға деген сүйіспеншілік
+                    арқылы жұмыс істейміз. Табиғат пен оның сыйлаған
+                    байлығына сүйене отырып, біздің араларымыз ұрпақтан-ұрпаққа ең таза бал өндіруді жалғастыруда.</p>
+                <div class="footer-social">
+                    <a href="https://www.instagram.com/tabigi_balkz">
+                        <img src="images/instagram.png" alt="Instagram">
+                    </a>
+                    <a href="https://t.me/+77007380979">
+                        <img src="images/telegram.png" alt="Telegram">
+                    </a>
+                    <a href="https://wa.me/+7007380979">
+                        <img src="images/apple.png" alt="WhatsApp">
+                    </a>
+                </div>
+            </div>
+
+            <div class="footer-contact">
+                <h3>Хабарласу үшін</h3>
+                <div class="contact-item">
+                    <span class="contact-icon">📞</span>
+                    <span>+7 700 738 0979</span>
+                </div>
+                <div class="contact-item">
+                    <span class="contact-icon">📧</span>
+                    <span>tabigi.ball@gmail.com</span>
+                </div>
+            </div>
+
+            <div class="footer-location">
+                <h3>Тікелей бізден алу үшін</h3>
+                <div class="location-item">
+                    <span class="location-icon">📍</span>
+                    <span>Kazakhstan, Almaty, Shamalgan, Сауытқан 59</span>
+                </div>
+                <div class="location-item">
+                    <span class="location-icon">🕒</span>
+                    <span>Дүйсенбі - Сенбі: 9:00 - 18:00</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="copyright">
+            <p>© 2023 Tabigi Bal.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Shopping cart functionality (updated: mobile cart & hide zero count)
+        let cart = [];
+        const cartPanel = document.querySelector('.cart-panel');
+        const closeCartBtn = document.querySelector('.close-cart');
+        const cartItemsContainer = document.querySelector('.cart-items');
+        const cartTotalPrice = document.getElementById('cart-total-price');
+        const checkoutBtn = document.getElementById('checkout-btn');
+        const addToCartButtons = document.querySelectorAll('.add-to-cart-btn');
+
+        // Select both desktop and mobile cart icons (one may be hidden via CSS)
+        const cartIconDesktop = document.getElementById('cart-icon'); // existing
+        const cartIconMobile = document.getElementById('cart-icon-mobile'); // newly added
+        const cartIconElements = [];
+        if (cartIconDesktop) cartIconElements.push(cartIconDesktop);
+        if (cartIconMobile) cartIconElements.push(cartIconMobile);
+
+        const cartCountElements = () => document.querySelectorAll('.cart-count');
+
+        // Initialize cart from localStorage if available
+        function initCart() {
+            const savedCart = localStorage.getItem('tabigiBalCart');
+            if (savedCart) {
+                try {
+                    cart = JSON.parse(savedCart);
+                } catch (e) {
+                    cart = [];
+                }
+            } else {
+                cart = [];
+            }
+            updateCartUI();
+        }
+
+        // Save cart to localStorage
+        function saveCart() {
+            localStorage.setItem('tabigiBalCart', JSON.stringify(cart));
+        }
+
+        // Update cart UI
+        function updateCartUI() {
+            // Update cart count (sum of quantities)
+            const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
+
+            // Update all count elements (desktop + mobile)
+            const counts = cartCountElements();
+            counts.forEach(el => {
+                if (totalItems === 0) {
+                    el.style.display = 'none';
+                } else {
+                    el.style.display = 'flex';
+                    el.textContent = totalItems;
+                }
+            });
+
+            // Update cart items list
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = '<p class="empty-cart-message">Себетіңіз бос</p>';
+            } else {
+                cartItemsContainer.innerHTML = '';
+                cart.forEach(item => {
+                    const cartItem = document.createElement('div');
+                    cartItem.className = 'cart-item';
+                    cartItem.innerHTML = `
+                        <img src="${item.image}" alt="${item.name}" class="cart-item-image">
+                        <div class="cart-item-details">
+                            <div class="cart-item-name">${item.name}</div>
+                            <div class="cart-item-price">${item.price} ₸</div>
+                            <div class="cart-item-quantity">
+                                <button class="quantity-btn minus" data-id="${item.id}">-</button>
+                                <input type="number" class="quantity-input" value="${item.quantity}" min="1" data-id="${item.id}">
+                                <button class="quantity-btn plus" data-id="${item.id}">+</button>
+                                <button class="remove-item" data-id="${item.id}">🗑️</button>
+                            </div>
+                        </div>
+                    `;
+                    cartItemsContainer.appendChild(cartItem);
+                });
+            }
+
+            // Update total price
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            cartTotalPrice.textContent = `${total} ₸`;
+
+            // Add event listeners to dynamic elements (quantity and remove)
+            document.querySelectorAll('.quantity-btn.minus').forEach(btn => {
+                btn.removeEventListener('click', decreaseQuantity);
+                btn.addEventListener('click', decreaseQuantity);
+            });
+
+            document.querySelectorAll('.quantity-btn.plus').forEach(btn => {
+                btn.removeEventListener('click', increaseQuantity);
+                btn.addEventListener('click', increaseQuantity);
+            });
+
+            document.querySelectorAll('.quantity-input').forEach(input => {
+                input.removeEventListener('change', updateQuantity);
+                input.addEventListener('change', updateQuantity);
+            });
+
+            document.querySelectorAll('.remove-item').forEach(btn => {
+                btn.removeEventListener('click', removeItem);
+                btn.addEventListener('click', removeItem);
+            });
+
+            // Save cart
+            saveCart();
+        }
+
+        // Add to cart function
+        function addToCart(event) {
+            const button = event.currentTarget;
+            const id = button.getAttribute('data-id');
+            const name = button.getAttribute('data-name');
+            const price = parseInt(button.getAttribute('data-price')) || 0;
+            const image = button.getAttribute('data-image');
+
+            const existingItem = cart.find(item => item.id === id);
+
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    id,
+                    name,
+                    price,
+                    image,
+                    quantity: 1
+                });
+            }
+
+            updateCartUI();
+
+            showNotification(`${name} себетке қосылды`);
+        }
+
+        // Decrease quantity
+        function decreaseQuantity(event) {
+            const id = event.target.getAttribute('data-id');
+            const item = cart.find(item => item.id === id);
+
+            if (!item) return;
+
+            if (item.quantity > 1) {
+                item.quantity -= 1;
+            } else {
+                cart = cart.filter(i => i.id !== id);
+            }
+
+            updateCartUI();
+        }
+
+        // Increase quantity
+        function increaseQuantity(event) {
+            const id = event.target.getAttribute('data-id');
+            const item = cart.find(item => item.id === id);
+            if (!item) return;
+            item.quantity += 1;
+            updateCartUI();
+        }
+
+        // Update quantity from input
+        function updateQuantity(event) {
+            const id = event.target.getAttribute('data-id');
+            let quantity = parseInt(event.target.value);
+            if (isNaN(quantity) || quantity < 1) quantity = 1;
+            const item = cart.find(item => item.id === id);
+
+            if (item) {
+                item.quantity = quantity;
+            }
+
+            updateCartUI();
+        }
+
+        // Remove item from cart
+        function removeItem(event) {
+            const id = event.target.getAttribute('data-id');
+            cart = cart.filter(item => item.id !== id);
+            updateCartUI();
+        }
+
+        // Show notification (small toast)
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.textContent = message;
+            notification.style.position = 'fixed';
+            notification.style.bottom = '20px';
+            notification.style.right = '20px';
+            notification.style.backgroundColor = '#5D6863';
+            notification.style.color = 'white';
+            notification.style.padding = '10px 20px';
+            notification.style.borderRadius = '5px';
+            notification.style.zIndex = '10000';
+            notification.style.boxShadow = '0 3px 10px rgba(0, 0, 0, 0.2)';
+            notification.style.opacity = '1';
+
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.style.opacity = '0';
+                notification.style.transition = 'opacity 0.5s ease';
+                setTimeout(() => {
+                    if (notification && notification.parentNode) notification.parentNode.removeChild(notification);
+                }, 500);
+            }, 1800);
+        }
+
+        // Checkout function (opens WhatsApp)
+        function checkout() {
+            if (cart.length === 0) {
+                showNotification('Себет бос, тапсырыс беру мүмкін емес');
+                return;
+            }
+
+            let message = "Сәлем! Мен Tabigi Bal-дан тапсырыс бергім келеді:%0A%0A";
+            cart.forEach(item => {
+                message += `- ${item.name} x ${item.quantity} = ${item.price * item.quantity} ₸%0A`;
+            });
+
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            message += `%0AБарлығы: ${total} ₸%0A%0A`;
+            message += "Менің атым: [Есіміңізді енгізіңіз]%0A";
+            message += "Менің телефоным: [Телефон нөміріңізді енгізіңіз]%0A";
+            message += "Жеткізу мекенжайы: [Мекенжайды енгізіңіз]";
+
+            window.open(`https://wa.me/77007380979?text=${message}`, '_blank');
+        }
+
+        // Event listeners for opening cart (both desktop and mobile icons)
+        cartIconElements.forEach(iconEl => {
+            iconEl.addEventListener('click', () => {
+                cartPanel.classList.add('open');
+            });
+        });
+
+        // close cart
+        closeCartBtn.addEventListener('click', () => {
+            cartPanel.classList.remove('open');
+        });
+
+        // Add to cart buttons
+        addToCartButtons.forEach(button => {
+            button.addEventListener('click', addToCart);
+        });
+
+        // Checkout
+        checkoutBtn.addEventListener('click', checkout);
+
+        // Initialize on load
+        document.addEventListener('DOMContentLoaded', initCart);
+
+        // Mobile menu already present in original code; no change here
+        // Animation on scroll (keep original behavior)
+        document.addEventListener('DOMContentLoaded', function () {
+            const animatedElements = document.querySelectorAll('.animate');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.animationPlayState = 'running';
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            animatedElements.forEach(element => {
+                element.style.animationPlayState = 'paused';
+                observer.observe(element);
+            });
+        });
+    </script>
+
+</body>
+
+</html>
